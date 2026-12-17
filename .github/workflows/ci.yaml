@@ -1,13 +1,4 @@
 name: ci
-
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
-
 jobs:
   clone-and-install:
     runs-on: ubuntu-latest
@@ -16,7 +7,15 @@ jobs:
       env:
         CODESPACES: true
     steps:
-      - uses: actions/checkout@v3
-      - run: ./install.sh
-      - name: chezmoi data
-        run: '"$HOME/.local/bin/chezmoi" data'
+    - uses: actions/checkout@v3
+    - run: ./install.sh
+    - name: chezmoi data
+      run: '"$HOME/.local/bin/chezmoi" data'
+'on':
+  push:
+    branches:
+    - main
+  pull_request:
+    branches:
+    - main
+  workflow_dispatch: null
